@@ -1,0 +1,130 @@
+:root {
+  /* Color palette */
+  --color-bg: #f9f9f9;
+  --color-primary: #4a90e2;
+  --color-operator: #ff9500;
+  --color-clear: #ff3b30;
+  --color-button-bg: #e0e0e0;
+  --color-button-text: #000000;
+  --color-display-bg: #ffffff;
+  --color-display-text: #000000;
+
+  /* Typography */
+  --font-family: Arial, Helvetica, sans-serif;
+  --font-size-display: 2rem;
+  --font-size-button: 1.2rem;
+
+  /* Spacing */
+  --spacing: 0.5rem;
+  --gap-desktop: 0.5rem;
+  --gap-mobile: 0.3rem;
+}
+
+/* Global layout */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-bg);
+  font-family: var(--font-family);
+}
+
+/* Calculator container */
+.calculator {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: var(--spacing);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Display */
+.display {
+  width: 100%;
+  font-size: var(--font-size-display);
+  text-align: right;
+  padding: var(--spacing);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: var(--color-display-bg);
+  color: var(--color-display-text);
+  box-sizing: border-box;
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-desktop);
+  margin-top: var(--spacing);
+}
+
+.buttons button {
+  font-size: var(--font-size-button);
+  padding: var(--spacing);
+  border: none;
+  border-radius: 4px;
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.buttons button:hover,
+.buttons button:focus {
+  background: #d0d0d0;
+  outline: none;
+}
+
+.buttons button:active {
+  transform: scale(0.98);
+}
+
+/* Operator buttons – use .operator class or data-key attribute */
+.buttons button.operator,
+.buttons button[data-key="+"],
+.buttons button[data-key="-"],
+.buttons button[data-key="*"],
+.buttons button[data-key="/"],
+.buttons button[data-key="="] {
+  background: var(--color-operator);
+  color: #fff;
+}
+
+/* Clear buttons – use .clear class or data-key attribute */
+.buttons button.clear,
+.buttons button[data-key="C"],
+.buttons button[data-key="CE"] {
+  background: var(--color-clear);
+  color: #fff;
+}
+
+/* Ensure the zero button spans two columns (inline style already applied) */
+.buttons button[data-key="0"] {
+  /* no extra styling needed – the inline style in HTML handles the span */
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .calculator {
+    max-width: 100%;
+    margin: var(--spacing);
+  }
+
+  .buttons {
+    gap: var(--gap-mobile);
+  }
+
+  .display {
+    font-size: 1.5rem;
+  }
+
+  .buttons button {
+    font-size: 1rem;
+    padding: calc(var(--spacing) * 0.8);
+  }
+}

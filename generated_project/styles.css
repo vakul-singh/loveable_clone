@@ -1,0 +1,308 @@
+/*
+  Styles for Todo List App
+  -------------------------------------------------
+  This stylesheet provides a clean, responsive layout for the
+  Todo List application defined in index.html.
+  It uses CSS custom properties (variables) for easy theming.
+*/
+
+/* -------------------------------------------------
+   CSS Variables – theming
+   ------------------------------------------------- */
+:root {
+  /* Primary palette */
+  --color-bg: #f5f7fa;               /* Page background */
+  --color-surface: #ffffff;          /* Main container background */
+  --color-primary: #4a90e2;          /* Buttons, highlights */
+  --color-primary-hover: #357ab8;    /* Hover state for primary */
+  --color-primary-active: #2c6399;   /* Active (pressed) state */
+  --color-muted: #777777;            /* Disabled / secondary text */
+  --color-success: #28a745;          /* Completed task colour */
+  --color-danger: #dc3545;           /* Delete / clear colour */
+
+  /* Typography */
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;            /* 16px */
+  --font-size-large: 1.25rem;        /* 20px */
+  --font-size-header: 2rem;          /* 32px */
+
+  /* Spacing */
+  --spacing: 0.5rem;                 /* 8px */
+  --max-width: 600px;                /* Max width of the app */
+}
+
+/* -------------------------------------------------
+   Global resets & layout
+   ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--color-bg);
+  color: #212529;
+}
+
+/* Center the app and constrain its width */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* center horizontally */
+  justify-content: flex-start; /* start from top */
+  padding: var(--spacing);
+  max-width: var(--max-width);
+  margin: 0 auto;           /* center container */
+  background: var(--color-surface);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* -------------------------------------------------
+   Header
+   ------------------------------------------------- */
+header {
+  width: 100%;
+  background: var(--color-primary);
+  color: #fff;
+  padding: calc(var(--spacing) * 1.5);
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: var(--font-size-header);
+}
+
+/* -------------------------------------------------
+   Task input area
+   ------------------------------------------------- */
+#task-input {
+  width: 100%;
+  display: flex;
+  gap: var(--spacing);
+  padding: var(--spacing);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+#new-task-input {
+  flex: 1;
+  padding: var(--spacing);
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#new-task-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+#add-task-btn {
+  padding: var(--spacing) calc(var(--spacing) * 1.5);
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#add-task-btn:hover,
+#add-task-btn:focus {
+  background: var(--color-primary-hover);
+  outline: none;
+}
+
+#add-task-btn:active {
+  background: var(--color-primary-active);
+  transform: scale(0.98);
+}
+
+/* -------------------------------------------------
+   Task list
+   ------------------------------------------------- */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing);
+  border-bottom: 1px solid #e9ecef;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.toggle-complete {
+  margin-right: var(--spacing);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.edit-task-btn,
+.delete-task-btn {
+  margin-left: var(--spacing);
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: var(--spacing);
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.edit-task-btn:hover,
+.edit-task-btn:focus {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-primary);
+  outline: none;
+}
+
+.delete-task-btn:hover,
+.delete-task-btn:focus {
+  background: rgba(220, 53, 69, 0.1);
+  color: var(--color-danger);
+  outline: none;
+}
+
+/* -------------------------------------------------
+   Visual states
+   ------------------------------------------------- */
+.completed .task-text {
+  text-decoration: line-through;
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+
+.editing {
+  background: #f8f9fa;
+}
+
+.editing .task-text {
+  display: none;
+}
+
+.editing .edit-task-btn {
+  display: none;
+}
+
+/* In edit mode we expect an input to be injected via JS –
+   style it here for consistency. */
+.editing input.edit-input {
+  flex: 1;
+  padding: var(--spacing);
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+/* -------------------------------------------------
+   Footer controls
+   ------------------------------------------------- */
+#task-controls {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing);
+  border-top: 1px solid #e0e0e0;
+  background: #fafafa;
+}
+
+.filters {
+  display: flex;
+  gap: var(--spacing);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: calc(var(--spacing) * 0.5) var(--spacing);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn:focus {
+  background: var(--color-primary);
+  color: #fff;
+  outline: none;
+}
+
+#clear-completed-btn {
+  background: var(--color-danger);
+  color: #fff;
+  border: none;
+  padding: calc(var(--spacing) * 0.5) var(--spacing);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#clear-completed-btn:hover,
+#clear-completed-btn:focus {
+  background: #c82333;
+  outline: none;
+}
+
+#clear-completed-btn:active {
+  transform: scale(0.98);
+}
+
+/* -------------------------------------------------
+   Responsive layout (mobile ≤ 600px)
+   ------------------------------------------------- */
+@media (max-width: 600px) {
+  #task-input {
+    flex-direction: column;
+    gap: calc(var(--spacing) / 2);
+  }
+
+  #add-task-btn {
+    width: 100%;
+  }
+
+  #task-controls {
+    flex-direction: column;
+    gap: calc(var(--spacing) / 2);
+    align-items: stretch;
+  }
+
+  .filters {
+    justify-content: center;
+  }
+
+  #clear-completed-btn {
+    width: 100%;
+  }
+}
